@@ -238,6 +238,18 @@ messenger.runtime.onMessage.addListener((request, sender, sendResponse) => {
         sendResponse({ health });
         break;
 
+      case "submitFeedback":
+        try {
+          console.log("📝 Submitting feedback to backend:", request.feedbackData);
+          const feedbackResponse = await backendClient.submitFeedback(request.feedbackData);
+          console.log("✅ Feedback submitted:", feedbackResponse);
+          sendResponse({ success: true, feedback: feedbackResponse });
+        } catch (error) {
+          console.error("❌ Feedback submission failed:", error);
+          sendResponse({ success: false, error: error.message });
+        }
+        break;
+
       default:
         sendResponse({ error: "Unknown action" });
     }

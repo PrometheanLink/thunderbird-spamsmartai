@@ -32,10 +32,19 @@ const elements = {
   processingTime: document.getElementById("processing-time"),
   modelUsed: document.getElementById("model-used"),
   fallbackRules: document.getElementById("fallback-rules"),
+  // Feedback
+  correctCategory: document.getElementById("correct-category"),
+  correctSpam: document.getElementById("correct-spam"),
+  correctPriority: document.getElementById("correct-priority"),
+  feedbackNotes: document.getElementById("feedback-notes"),
+  submitFeedbackBtn: document.getElementById("submit-feedback-btn"),
+  cancelFeedbackBtn: document.getElementById("cancel-feedback-btn"),
+  feedbackStatus: document.getElementById("feedback-status"),
 };
 
-// Current message ID
+// Current message ID and analysis metadata
 let currentMessageId = null;
+let currentAnalysis = null; // Stores analysis_id, email_id for feedback
 
 /**
  * Initialize panel
@@ -123,6 +132,12 @@ function displayAnalysis(analysis) {
     showState("error", analysis.error);
     return;
   }
+
+  // Store analysis metadata for feedback submission
+  currentAnalysis = {
+    analysis_id: analysis.analysis_id,
+    email_id: analysis.email_id,
+  };
 
   const { results, flags, diagnostics } = analysis;
 
@@ -214,8 +229,107 @@ function getCategoryColor(categoryId) {
   return colors[categoryId] || "#667eea";
 }
 
+/**
+ * Submit feedback to backend
+ */
+async function submitFeedback() {
+  if (!currentAnalysis) {
+    showFeedbackStatus("error", "No analysis data available");
+    return;
+  }
+
+  // Collect corrections (only include fields that were changed)
+  const corrections = {};
+
+  if (elements.correctCategory.value) {
+    corrections.category_id = elements.correctCategory.value;
+  }
+
+  if (elements.correctSpam.value) {
+    corrections.is_spam = elements.correctSpam.value === "true";
+  }
+
+  if (elements.correctPriority.value) {
+    corrections.priority_level = elements.correctPriority.value;
+  }
+
+  // Check if any corrections were made
+  if (Object.keys(corrections).length === 0 && !elements.feedbackNotes.value.trim()) {
+    showFeedbackStatus("error", "Please select at least one correction or add notes");
+    return;
+  }
+
+  // Build feedback request
+  const feedbackData = {
+    email_id: currentAnalysis.email_id,
+    analysis_id: currentAnalysis.analysis_id,
+    corrections: corrections,
+  };
+
+  // Add notes if provided
+  if (elements.feedbackNotes.value.trim()) {
+    feedbackData.notes = elements.feedbackNotes.value.trim();
+  }
+
+  console.log("📝 Submitting feedback:", feedbackData);
+
+  // Disable submit button
+  elements.submitFeedbackBtn.disabled = true;
+  elements.submitFeedbackBtn.textContent = "Submitting...";
+  showFeedbackStatus("info", "Submitting feedback...");
+
+  try {
+    const response = await messenger.runtime.sendMessage({
+      action: "submitFeedback",
+      feedbackData: feedbackData,
+    });
+
+    if (response.success) {
+      console.log("✅ Feedback submitted successfully:", response.feedback);
+      showFeedbackStatus("success", "✓ Feedback submitted! System is learning...");
+
+      // Clear form after short delay
+      setTimeout(() => {
+        clearFeedbackForm();
+      }, 2000);
+    } else {
+      console.error("❌ Feedback submission failed:", response.error);
+      showFeedbackStatus("error", response.error || "Failed to submit feedback");
+    }
+  } catch (error) {
+    console.error("❌ Feedback submission error:", error);
+    showFeedbackStatus("error", error.message || "Failed to submit feedback");
+  } finally {
+    // Re-enable submit button
+    elements.submitFeedbackBtn.disabled = false;
+    elements.submitFeedbackBtn.textContent = "Submit Feedback";
+  }
+}
+
+/**
+ * Clear feedback form
+ */
+function clearFeedbackForm() {
+  elements.correctCategory.value = "";
+  elements.correctSpam.value = "";
+  elements.correctPriority.value = "";
+  elements.feedbackNotes.value = "";
+  elements.feedbackStatus.classList.add("hidden");
+}
+
+/**
+ * Show feedback status message
+ */
+function showFeedbackStatus(type, message) {
+  elements.feedbackStatus.textContent = message;
+  elements.feedbackStatus.className = `feedback-status ${type}`;
+  elements.feedbackStatus.classList.remove("hidden");
+}
+
 // Event Listeners
 elements.retryBtn.addEventListener("click", loadAnalysis);
+elements.submitFeedbackBtn.addEventListener("click", submitFeedback);
+elements.cancelFeedbackBtn.addEventListener("click", clearFeedbackForm);
 
 // Initialize on load
 init();

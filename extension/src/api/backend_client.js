@@ -125,13 +125,24 @@ class BackendClient {
 
   /**
    * Submit user feedback
-   * @param {Object} feedbackData - Feedback data
+   * @param {Object} feedbackData - Feedback data with structure:
+   *   {
+   *     email_id: string,
+   *     analysis_id: string,
+   *     corrections: {
+   *       category_id?: string,
+   *       is_spam?: boolean,
+   *       priority_level?: string
+   *     },
+   *     notes?: string,
+   *     user_id?: string
+   *   }
    * @returns {Promise<Object>} Feedback submission result
    */
   async submitFeedback(feedbackData) {
     return await this._request(
       "POST",
-      `/api/${this.apiVersion}/email/feedback`,
+      `/api/${this.apiVersion}/feedback`,
       feedbackData
     );
   }

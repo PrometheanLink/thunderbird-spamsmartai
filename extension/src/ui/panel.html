@@ -75,11 +75,63 @@
         </details>
 
         <!-- Feedback Section (Phase 2) -->
-        <div class="feedback-section hidden">
-          <h3>📝 Provide Feedback</h3>
-          <p class="feedback-hint">Help improve classifications</p>
-          <button class="feedback-btn">Correct Category</button>
-          <button class="feedback-btn">Report Spam/Not Spam</button>
+        <div class="feedback-section" id="feedback-section">
+          <details id="feedback-details">
+            <summary>📝 Improve Classification</summary>
+            <div class="feedback-form">
+              <p class="feedback-hint">Help the system learn from mistakes</p>
+
+              <!-- Category Correction -->
+              <div class="feedback-field">
+                <label for="correct-category">Correct Category:</label>
+                <select id="correct-category">
+                  <option value="">-- No Change --</option>
+                  <option value="cat_personal">Personal</option>
+                  <option value="cat_work">Work</option>
+                  <option value="cat_finance">Finance</option>
+                  <option value="cat_newsletters">Newsletters</option>
+                  <option value="cat_social">Social</option>
+                  <option value="cat_promotions">Promotions</option>
+                  <option value="cat_updates">Updates</option>
+                </select>
+              </div>
+
+              <!-- Spam Correction -->
+              <div class="feedback-field">
+                <label for="correct-spam">Spam Status:</label>
+                <select id="correct-spam">
+                  <option value="">-- No Change --</option>
+                  <option value="true">This IS spam</option>
+                  <option value="false">This is NOT spam</option>
+                </select>
+              </div>
+
+              <!-- Priority Correction -->
+              <div class="feedback-field">
+                <label for="correct-priority">Priority:</label>
+                <select id="correct-priority">
+                  <option value="">-- No Change --</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+
+              <!-- Notes -->
+              <div class="feedback-field">
+                <label for="feedback-notes">Notes (optional):</label>
+                <textarea id="feedback-notes" rows="2" placeholder="Explain why this classification was wrong..."></textarea>
+              </div>
+
+              <!-- Submit / Status -->
+              <div class="feedback-actions">
+                <button id="submit-feedback-btn" class="feedback-btn primary">Submit Feedback</button>
+                <button id="cancel-feedback-btn" class="feedback-btn secondary">Clear</button>
+              </div>
+              <div id="feedback-status" class="feedback-status hidden"></div>
+            </div>
+          </details>
         </div>
       </div>
 

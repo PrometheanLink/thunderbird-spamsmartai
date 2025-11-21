@@ -2,12 +2,21 @@
 
 Thunderbird MailExtension for AI-powered email management.
 
-## Features (Phase 1)
+## Features
 
+### Phase 1 & 2 Complete
 ✅ **Email Interception** - Automatically analyzes new incoming emails
+✅ **AI Classification** - Ollama LLM with semantic embeddings (Phase 2)
+✅ **Pattern Learning** - Learns from feedback to improve accuracy (Phase 2)
+✅ **Sender Reputation** - Tracks sender behavior and auto-blocks spam (Phase 2)
 ✅ **Classification Display** - Shows category, spam status, and priority
 ✅ **Backend Integration** - Communicates with local FastAPI backend
 ✅ **Clean UI** - Modern, responsive panel interface
+
+### Phase 3 Planned
+⏳ **Action Extraction** - Detect meetings, tasks, deadlines
+⏳ **Auto-Reply Suggestions** - Generate response drafts
+⏳ **Task Integration** - Sync with task management tools
 
 ## Installation
 
@@ -130,12 +139,23 @@ tail -f data/logs/app.log
 - Verify `onNewMailReceived` listener is registered
 - Check storage: `messenger.storage.local.get()`
 
-## Phase 1 Limitations
+## Current Limitations
 
-- ❌ **No action extraction** (Phase 3)
-- ❌ **No auto-reply suggestions** (Phase 3)
-- ❌ **No feedback mechanism** (Phase 2)
-- ⚠️ **Rule-based classification only** (ML in Phase 2)
+### Backend Available (Phase 2 Complete)
+✅ **AI-powered classification** - Using Ollama LLM
+✅ **Feedback mechanism** - Backend API ready
+✅ **Pattern learning** - Learns from corrections
+✅ **Sender reputation** - Tracks spam behavior
+
+### Extension Needs Update (Phase 2 Extension Work)
+⏳ **Feedback UI** - Need to add feedback submission panel
+⏳ **Pattern display** - Show learned patterns in UI
+⏳ **Sender trust display** - Show sender reputation scores
+
+### Planned Features (Phase 3)
+❌ **Action extraction** - Meetings, tasks, deadlines
+❌ **Auto-reply suggestions** - Response drafts
+❌ **Task integration** - External tool sync
 
 ## Architecture
 
@@ -163,8 +183,8 @@ Display results
 
 All API calls go through `backend_client.js`:
 - `healthCheck()` - Check backend status
-- `analyzeEmail(emailData)` - Analyze email
-- `submitFeedback(feedbackData)` - Submit feedback (Phase 2)
+- `analyzeEmail(emailData)` - Analyze email with AI classification
+- `submitFeedback(feedbackData)` - Submit user corrections (Backend ready, UI pending)
 
 ### Storage
 
@@ -205,16 +225,26 @@ The extension requests these permissions:
 
 ## Roadmap
 
-**Phase 2:**
-- Ollama ML integration
-- Feedback mechanism
-- Pattern learning
-- Sender reputation
+✅ **Phase 1 - Foundation (Complete):**
+- Email interception and analysis
+- Basic classification display
+- Backend API integration
 
-**Phase 3:**
-- Action extraction
+✅ **Phase 2 - Core Intelligence (Backend Complete, Extension Pending):**
+- Ollama ML integration ✅
+- Feedback mechanism (Backend API ready ✅, Extension UI pending ⏳)
+- Pattern learning ✅
+- Sender reputation ✅
+
+⏳ **Phase 2 - Extension Updates (Next):**
+- Feedback submission UI
+- Pattern and reputation display
+- Enhanced diagnostics panel
+
+⏳ **Phase 3 - Advanced Features:**
+- Action extraction (meetings, tasks, deadlines)
 - Auto-reply suggestions
-- Task integration
+- Task management integration
 - Advanced UI features
 
 ## Support

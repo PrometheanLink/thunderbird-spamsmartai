@@ -3,7 +3,11 @@
 Intelligent email management for Thunderbird using local AI with continuous learning.
 
 ## Project Status
-🚧 **In Development** - Initial Setup Phase
+🚧 **In Development** - Phase 1 & 2 Complete (Foundation + Core Intelligence)
+
+### Completed Features
+✅ **Phase 1**: FastAPI backend, SQLite database, Thunderbird extension, REST API
+✅ **Phase 2**: Ollama LLM integration, pattern learning, sender reputation, feedback system
 
 ## Quick Links
 - [Development Guide](./claude.md) - Comprehensive guide for AI-assisted development

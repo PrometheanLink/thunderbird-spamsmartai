@@ -45,20 +45,32 @@ backend/
 ├── app/
 │   ├── api/              # API routes
 │   │   └── v1/
-│   │       └── email.py
+│   │       ├── email.py
+│   │       └── feedback.py    # NEW: Phase 2
 │   ├── core/             # Core utilities
 │   │   ├── config.py
 │   │   ├── constants.py
 │   │   ├── database.py
 │   │   ├── id_generator.py
 │   │   └── init_db.py
+│   ├── ml/               # NEW: Phase 2 - ML components
+│   │   ├── ollama_client.py
+│   │   └── embedding_generator.py
 │   ├── models/           # SQLAlchemy models
 │   │   ├── email.py
 │   │   ├── category.py
 │   │   ├── classification.py
-│   │   └── sender.py
+│   │   ├── sender.py
+│   │   ├── feedback.py      # NEW: Phase 2
+│   │   └── pattern.py       # NEW: Phase 2
 │   ├── schemas/          # Pydantic schemas
-│   │   └── email.py
+│   │   ├── email.py
+│   │   └── feedback.py      # NEW: Phase 2
+│   ├── services/         # NEW: Phase 2 - Business logic
+│   │   ├── pattern_service.py
+│   │   ├── sender_service.py
+│   │   ├── feedback_service.py
+│   │   └── classification_service.py
 │   └── main.py           # FastAPI app
 ├── data/                 # Generated at runtime
 │   ├── spamsmartai.db
@@ -88,21 +100,31 @@ ruff check app/
 mypy app/
 ```
 
-## Phase 1 Status
+## Phase 1 & 2 Status
 
-✅ **Completed:**
-- FastAPI skeleton
-- Database models
+✅ **Phase 1 - Foundation (Completed):**
+- FastAPI skeleton with CORS middleware
+- Database models (Email, Category, Classification, Sender)
 - /health endpoint
 - /api/v1/config endpoint
-- /api/v1/email/analyze (stub with rule-based classification)
-- Database initialization
+- /api/v1/email/analyze endpoint
+- Database initialization with all 6 tables
+- ID generation system (nanoid-based)
 
-⏳ **Pending (Phase 2):**
-- Ollama integration
-- Embedding generation
-- ML-based classification
-- Pattern learning from feedback
+✅ **Phase 2 - Core Intelligence (Completed):**
+- Ollama LLM integration (llama3.2, 3.2B parameters)
+- Sentence-BERT embeddings (all-MiniLM-L6-v2, 384-dim)
+- Pattern learning system with confidence tracking (0.3-0.95)
+- Sender reputation tracking (trust_score, spam_rate, auto-blocking)
+- Feedback models (Feedback, Pattern)
+- Feedback API endpoints (/api/v1/feedback, /api/v1/feedback/history)
+- Enhanced classification service (AI + patterns + reputation)
+- Graceful degradation to rule-based fallback
+
+⏳ **Phase 3 - Advanced Features (Planned):**
+- Action item extraction (meetings, tasks, deadlines)
+- Auto-reply suggestions
+- Email threading and conversation tracking
 
 ## API Endpoints
 
@@ -148,6 +170,69 @@ Analyze email and return classification
 }
 ```
 
+### POST /api/v1/feedback
+Submit user feedback on email classification
+
+**Request:**
+```json
+{
+  "email_id": "eml_xyz789",
+  "analysis_id": "anl_abc123",
+  "corrections": {
+    "category_id": "cat_work",
+    "is_spam": false,
+    "priority_level": "high"
+  },
+  "notes": "This was incorrectly classified",
+  "user_id": "user_1"
+}
+```
+
+**Response:**
+```json
+{
+  "feedback_id": "fbk_def456",
+  "status": "success",
+  "message": "Feedback processed successfully",
+  "learning_metrics": {
+    "patterns_extracted": 2,
+    "patterns_reinforced": 1,
+    "sender_reputation_updated": true
+  },
+  "extracted_patterns": [...],
+  "processing_ms": 45.2
+}
+```
+
+### GET /api/v1/feedback/history
+Get feedback history with optional email filtering
+
+**Query Parameters:**
+- `limit` (int, default: 50) - Number of results per page
+- `offset` (int, default: 0) - Pagination offset
+- `email_id` (string, optional) - Filter by specific email
+
+**Response:**
+```json
+{
+  "total": 10,
+  "items": [
+    {
+      "feedback_id": "fbk_def456",
+      "email_id": "eml_xyz789",
+      "analysis_id": "anl_abc123",
+      "created_at": "2025-11-21T10:00:00Z",
+      "corrected_category": "WORK",
+      "corrected_spam": false,
+      "corrected_priority": "high",
+      "has_notes": true
+    }
+  ],
+  "page": 1,
+  "page_size": 50
+}
+```
+
 ## Environment Variables
 
 See `.env.example` for all available configuration options.
@@ -160,6 +245,9 @@ See `.env.example` for all available configuration options.
 
 ## Notes
 
-- Phase 1 uses simple rule-based classification
-- All ML features will be added in Phase 2
+- Phase 1 & 2 are complete with full AI-powered classification
+- Ollama runs locally with llama3.2 (3.2B parameters, Q4_K_M quantization)
+- Graceful degradation to rule-based classification when AI unavailable
+- All processing is 100% local - no data leaves your machine
 - API contracts are immutable (see planning/SYSTEM-CONSTANTS.md)
+- Database uses DESC indexes for optimal query performance
