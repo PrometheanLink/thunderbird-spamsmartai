@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>SpamSmartAI</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h2>🤖 SpamSmartAI</h2>
+        <div class="status" id="backend-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Checking...</span>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading" class="section">
+        <div class="loader"></div>
+        <p>Analyzing email...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="error" class="section hidden">
+        <div class="error-message">
+          <strong>⚠️ Error</strong>
+          <p id="error-text"></p>
+        </div>
+        <button id="retry-btn">Retry Analysis</button>
+      </div>
+
+      <!-- Results -->
+      <div id="results" class="section hidden">
+        <!-- Category -->
+        <div class="result-card">
+          <h3>📁 Category</h3>
+          <div class="category-badge" id="category-badge">
+            <span id="category-name">-</span>
+            <span class="confidence" id="category-confidence"></span>
+          </div>
+        </div>
+
+        <!-- Spam Status -->
+        <div class="result-card">
+          <h3>🛡️ Spam Detection</h3>
+          <div id="spam-status">
+            <div class="spam-indicator" id="spam-indicator">
+              <span id="spam-text">-</span>
+            </div>
+            <p class="spam-reason" id="spam-reason"></p>
+          </div>
+        </div>
+
+        <!-- Priority -->
+        <div class="result-card">
+          <h3>⭐ Priority</h3>
+          <div class="priority-indicator" id="priority-indicator">
+            <span class="priority-icon" id="priority-icon">-</span>
+            <span class="priority-text" id="priority-text">-</span>
+            <span class="confidence" id="priority-confidence"></span>
+          </div>
+          <p class="priority-factors" id="priority-factors"></p>
+        </div>
+
+        <!-- Diagnostics (collapsible) -->
+        <details class="diagnostics">
+          <summary>🔍 Diagnostics</summary>
+          <div class="diagnostics-content" id="diagnostics-content">
+            <p><strong>Processing Time:</strong> <span id="processing-time">-</span></p>
+            <p><strong>Model Used:</strong> <span id="model-used">-</span></p>
+            <p><strong>Fallback Rules:</strong> <span id="fallback-rules">-</span></p>
+          </div>
+        </details>
+
+        <!-- Feedback Section (Phase 2) -->
+        <div class="feedback-section hidden">
+          <h3>📝 Provide Feedback</h3>
+          <p class="feedback-hint">Help improve classifications</p>
+          <button class="feedback-btn">Correct Category</button>
+          <button class="feedback-btn">Report Spam/Not Spam</button>
+        </div>
+      </div>
+
+      <!-- No Analysis State -->
+      <div id="no-analysis" class="section hidden">
+        <div class="info-message">
+          <p>No analysis available for this email.</p>
+          <p class="hint">Analysis happens automatically for new emails.</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

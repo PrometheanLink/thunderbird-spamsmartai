@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>SpamSmartAI Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <h1>🤖 SpamSmartAI Settings</h1>
+          <p class="subtitle">Configure your AI email management system</p>
+        </div>
+        <div class="header-status">
+          <span class="status-indicator" id="status-indicator">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Checking backend...</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Navigation Tabs -->
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="connection">🔌 Connection</button>
+        <button class="tab-btn" data-tab="behavior">⚙️ Behavior</button>
+        <button class="tab-btn" data-tab="ui">🎨 Interface</button>
+        <button class="tab-btn" data-tab="advanced">🔧 Advanced</button>
+      </nav>
+
+      <!-- Tab Content -->
+      <main class="content">
+        <!-- Connection Tab -->
+        <section id="connection-tab" class="tab-content active">
+          <h2>Backend Connection</h2>
+
+          <div class="setting-group">
+            <label for="backend-url">Backend URL</label>
+            <input
+              type="text"
+              id="backend-url"
+              placeholder="http://127.0.0.1:8765"
+              value="http://127.0.0.1:8765"
+            />
+            <p class="help-text">
+              Address of your local SpamSmartAI backend server
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label for="api-timeout">Request Timeout (seconds)</label>
+            <input
+              type="number"
+              id="api-timeout"
+              min="5"
+              max="120"
+              value="30"
+            />
+            <p class="help-text">
+              Maximum time to wait for backend responses
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <button id="test-connection-btn" class="btn btn-primary">
+              Test Connection
+            </button>
+            <div id="connection-result" class="connection-result hidden"></div>
+          </div>
+
+          <div class="info-box">
+            <strong>🔒 Privacy Note:</strong> All communication is local-only.
+            Your email data never leaves your machine.
+          </div>
+        </section>
+
+        <!-- Behavior Tab -->
+        <section id="behavior-tab" class="tab-content">
+          <h2>Classification Behavior</h2>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="auto-categorize" checked />
+              <span>Automatically categorize new emails</span>
+            </label>
+            <p class="help-text">
+              New emails will be analyzed and categorized automatically
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="auto-mark-spam" />
+              <span>Automatically move spam to Junk folder</span>
+            </label>
+            <p class="help-text">
+              Emails with spam score above threshold will be moved automatically
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label for="spam-threshold">Spam Auto-Move Threshold</label>
+            <div class="slider-container">
+              <input
+                type="range"
+                id="spam-threshold"
+                min="0"
+                max="100"
+                value="90"
+                step="5"
+              />
+              <span id="spam-threshold-value">90%</span>
+            </div>
+            <p class="help-text">
+              Only move to Junk if spam confidence is above this level
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="apply-tags" />
+              <span>Apply category tags to emails</span>
+            </label>
+            <p class="help-text">
+              Add colored tags to emails based on their category (Phase 2)
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="apply-priority-flags" />
+              <span>Apply priority flags to emails</span>
+            </label>
+            <p class="help-text">
+              Mark high-priority emails with Thunderbird's priority flag
+            </p>
+          </div>
+        </section>
+
+        <!-- UI Tab -->
+        <section id="ui-tab" class="tab-content">
+          <h2>User Interface</h2>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="show-confidence" checked />
+              <span>Show confidence scores</span>
+            </label>
+            <p class="help-text">
+              Display AI confidence percentages in the panel
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="show-diagnostics" />
+              <span>Show diagnostics information</span>
+            </label>
+            <p class="help-text">
+              Display processing time, model used, etc.
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="show-priority-badge" checked />
+              <span>Show priority badges in message list</span>
+            </label>
+            <p class="help-text">
+              Display priority stars next to emails in the list
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label for="theme">Theme</label>
+            <select id="theme">
+              <option value="auto">Auto (follow system)</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+            <p class="help-text">
+              Choose UI theme preference
+            </p>
+          </div>
+        </section>
+
+        <!-- Advanced Tab -->
+        <section id="advanced-tab" class="tab-content">
+          <h2>Advanced Settings</h2>
+
+          <div class="setting-group">
+            <label for="cache-duration">Cache Duration (minutes)</label>
+            <input
+              type="number"
+              id="cache-duration"
+              min="1"
+              max="60"
+              value="5"
+            />
+            <p class="help-text">
+              How long to cache classification results
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="enable-logging" />
+              <span>Enable debug logging</span>
+            </label>
+            <p class="help-text">
+              Log detailed information to browser console (may impact performance)
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <button id="clear-cache-btn" class="btn btn-secondary">
+              Clear Cache
+            </button>
+            <p class="help-text">
+              Remove all cached classification data
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <button id="reset-settings-btn" class="btn btn-danger">
+              Reset All Settings
+            </button>
+            <p class="help-text">
+              Restore all settings to default values
+            </p>
+          </div>
+
+          <div class="info-box info-box-warning">
+            <strong>⚠️ Warning:</strong> Changing advanced settings may affect
+            extension performance. Only modify if you know what you're doing.
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-actions">
+          <button id="save-btn" class="btn btn-primary btn-large">
+            💾 Save Settings
+          </button>
+          <button id="cancel-btn" class="btn btn-secondary btn-large">
+            Cancel
+          </button>
+        </div>
+        <div class="footer-info">
+          <p>SpamSmartAI v1.0.0 | <a href="#" id="view-docs">Documentation</a> | <a href="#" id="view-about">About</a></p>
+        </div>
+      </footer>
+
+      <!-- Save Notification -->
+      <div id="save-notification" class="notification hidden">
+        <span class="notification-icon">✅</span>
+        <span class="notification-text">Settings saved successfully!</span>
+      </div>
+    </div>
+
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>
